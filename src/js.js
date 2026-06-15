@@ -1,5 +1,16 @@
 let statuss = "start"
 
+const startBtn = document.querySelector("#start-btn");
+const pauseBtn = document.querySelector("#pause-btn");
+const continueBtn = document.querySelector("#continue-btn");
+const restartBtn = document.querySelector("#restart-btn");
+const exitBtn = document.querySelector("#exit-btn");
+
+startBtn.addEventListener("click", throttle(Start, 500));
+pauseBtn.addEventListener("click", throttle(pause, 300));
+continueBtn.addEventListener("click", throttle(pause, 300));
+restartBtn.addEventListener("click", throttle(restart, 500));
+exitBtn.addEventListener("click", throttle(Exit, 500));
 
 const allowedMoves = {
     start: ["game"],
@@ -84,4 +95,15 @@ function reset(){
 
 function exit(){
     
+}
+function throttle(fn, delay) {
+    let lastTime = 0;
+    return function () {
+        const now = performance.now();
+
+        if (now - lastTime >= delay) {
+            lastTime = now;
+            fn();
+        }
+    };
 }
