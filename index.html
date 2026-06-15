@@ -41,13 +41,19 @@
         <div id="pause-menu" class="hidden">
             <div class="menu-game">
                 <div class="controls-menu">
-                    <button id="continue-btn" onclick="pause()">Continue</button>
-                    <button id="restart-btn" onclick="restart()">Restart</button>
-                    <button id="exit-btn" onclick="Exit()">Exit</button>
+                    <button onclick="pause()">Continue</button>
+                    <button onclick="restart()">Restart</button>
+                    <button onclick="Exit()">Exit</button>
                 </div>
             </div>
         </div>
-        <div id="gameOver" class="hidden"></div>
+        <div id="gameOver" class="hidden">
+            <h1>Game over</h1>
+            <div class="button-gameover">
+                <button onclick="restart()">Restart</button>
+                <button onclick="Exit()">Exit</button>
+            </div>
+        </div>
     </div>
 </body>
 <script src="src/js.js"></script>
