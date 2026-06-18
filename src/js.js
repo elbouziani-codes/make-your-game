@@ -7,7 +7,14 @@ const restartBtn = document.querySelector("#restart-btn");
 const exitBtn = document.querySelector("#exit-btn");
 
 startBtn.addEventListener("click", throttle(Start, 500));
-pauseBtn.addEventListener("click", throttle(pause, 300));
+pauseBtn.addEventListener("click", throttle(pause, 200));
+const pauseByKeyboard = throttle(pause, 200);
+
+window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        pauseByKeyboard();
+    }
+});
 continueBtn.addEventListener("click", throttle(pause, 300));
 restartBtn.addEventListener("click", throttle(restart, 500));
 exitBtn.addEventListener("click", throttle(Exit, 500));
