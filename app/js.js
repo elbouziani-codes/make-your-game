@@ -1,3 +1,4 @@
+import {stopLoop , startLoop } from "./../main.js"
 let statuss = "start"
 
 const startBtn = document.querySelector("#start-btn");
@@ -15,7 +16,7 @@ window.addEventListener("keydown", (e) => {
         pauseByKeyboard();
     }
 });
-continueBtn.addEventListener("click", throttle(pause, 300));
+continueBtn.addEventListener("click", throttle(pause, 200));
 restartBtn.addEventListener("click", throttle(restart, 500));
 exitBtn.addEventListener("click", throttle(Exit, 500));
 
@@ -43,11 +44,12 @@ function Start(){
 }
 
 function pause(){
-    stops();
     if( statuss == "game"){
         setStatus("pause")
+        stopLoop()
     }else if(statuss == "pause"){
         setStatus("game")
+        startLoop()
     }else{
         setStatus("start")
     }
@@ -93,15 +95,13 @@ function switchs(){
     }
 }
 
-function stops(){
-    
-}
 function reset(){
     
 }
 
 function exit(){
-    
+    stopLoop();
+    setStatus("start");
 }
 function throttle(fn, delay) {
     let lastTime = 0;

@@ -6,19 +6,15 @@ import { checkBulletEnemyCollision } from "./app/collision.js";
 
 
 
-
+export var animationId
 function startGame() {	
 	G.time  = document.querySelector("#ui #time")
 	G.textContent = 0 
 	G.playGround.element  = document.querySelector("#ui #container")
-	
 	spawnMobs()
-
-	
-
 	spawnShields()
 	player.spawnPlayer()
-	requestAnimationFrame(gameLoop)
+	animationId = requestAnimationFrame(gameLoop)
 	
 }
 
@@ -28,7 +24,19 @@ let shotInterval = 1200
 let lastTime = 0 
 let lastShot = 0
 let start = 0 
-function gameLoop(timestamp) {
+
+
+export function startLoop() {
+    cancelAnimationFrame(animationId);
+    animationId = requestAnimationFrame(gameLoop);
+}
+
+export function stopLoop() {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+}
+
+export function gameLoop(timestamp) {
 	const { interval, step } = getSpeed()	
 	if (!lastTime) {
 		lastShot = start = lastTime = timestamp 
@@ -60,7 +68,7 @@ function gameLoop(timestamp) {
     checkBulletEnemyCollision();
     
 	G.time.textContent = ((timestamp - start) / 1000).toFixed(2);
-	requestAnimationFrame(gameLoop)
+	animationId = requestAnimationFrame(gameLoop)
 }
 
 
