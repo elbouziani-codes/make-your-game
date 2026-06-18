@@ -8,15 +8,13 @@ import { checkBulletEnemyCollision } from "./app/collision.js";
 
 
 function startGame() {	
-	G.score  = document.createElement("p") 
+	G.time  = document.querySelector("#ui #time")
 	G.textContent = 0 
-	G.playGround.element  = document.createElement("div") 
-	G.playGround.element.id = "container"
-	G.playGround.element.appendChild(G.score)
+	G.playGround.element  = document.querySelector("#ui #container")
 	
 	spawnMobs()
 
-	document.body.appendChild(G.playGround.element)
+	
 
 	spawnShields()
 	player.spawnPlayer()
@@ -61,7 +59,7 @@ function gameLoop(timestamp) {
     player.updateBullets();
     checkBulletEnemyCollision();
     
-	 G.score.textContent = (timestamp-start) / 1000
+	G.time.textContent = ((timestamp - start) / 1000).toFixed(2);
 	requestAnimationFrame(gameLoop)
 }
 

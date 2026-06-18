@@ -151,11 +151,7 @@ p {
     background-repeat: no-repeat;
     background-position: center;
 }
-#score {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-
+#time {
     color: white;
     font-size: 24px;
     font-family: Arial, sans-serif;
@@ -168,5 +164,4 @@ p {
 
     background-color: rgba(0, 0, 0, 0.5);
 
-    user-select: none;
 }
